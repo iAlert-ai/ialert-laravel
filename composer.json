@@ -1,0 +1,45 @@
+{
+    "name": "ialert/laravel",
+    "description": "Official Laravel SDK for iAlert push notifications: a notification channel, a fluent client, login approvals and signed webhooks as events.",
+    "keywords": ["laravel", "push", "notifications", "push-notifications", "web-push", "fcm", "apns", "android", "ios", "ialert"],
+    "homepage": "https://ialert.ir/en",
+    "license": "Apache-2.0",
+    "type": "library",
+    "authors": [{ "name": "iAlert", "homepage": "https://ialert.ir" }],
+    "support": {
+        "docs": "https://ialert.ir/en/docs",
+        "issues": "https://github.com/iAlert-ai/ialert-laravel/issues",
+        "source": "https://github.com/iAlert-ai/ialert-laravel"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/console": "^11.0|^12.0|^13.0",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/notifications": "^11.0|^12.0|^13.0",
+        "illuminate/routing": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^11.0|^12.0|^13.0"
+    },
+    "autoload": { "psr-4": { "IAlert\\Laravel\\": "src/" } },
+    "autoload-dev": { "psr-4": { "IAlert\\Laravel\\Tests\\": "tests/" } },
+    "extra": {
+        "laravel": {
+            "providers": ["IAlert\\Laravel\\IAlertServiceProvider"],
+            "aliases": { "IAlert": "IAlert\\Laravel\\Facades\\IAlert" }
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "format": "pint",
+        "analyse": "phpstan analyse"
+    },
+    "config": { "sort-packages": true, "allow-plugins": { "php-http/discovery": false } },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

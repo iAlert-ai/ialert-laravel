@@ -1,0 +1,19 @@
+# Needs a GitLab runner with the Docker executor.
+test:
+    parallel:
+        matrix:
+            - PHP: '8.2'
+              LARAVEL: '12.*'
+            - PHP: ['8.3', '8.5']
+              LARAVEL: ['12.*', '13.*']
+    image: php:${PHP}-cli
+    variables:
+        COMPOSER_ALLOW_SUPERUSER: '1'
+    before_script:
+        - apt-get update -qq && apt-get install -yqq git unzip > /dev/null
+        - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+        - composer update --no-interaction --no-progress --with "laravel/framework:${LARAVEL}"
+    script:
+        - composer validate --strict
+        - vendor/bin/phpunit
+        - vendor/bin/phpstan analyse --no-progress --memory-limit=1G
